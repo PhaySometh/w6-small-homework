@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../data/repositories/songs/song_repository.dart';
 import '../../../model/songs/song.dart';
 import '../../states/player_state.dart';
+import '../../states/settings_state.dart';
 import '../../theme/theme.dart';
 
 class FavoriteScreen extends StatelessWidget {
@@ -19,8 +20,11 @@ class FavoriteScreen extends StatelessWidget {
     // 3 - Watch the globbal player state
     PlayerState playerState = context.read<PlayerState>();
 
+    // 4 - Watch the settings state for background color
+    AppSettingsState settingsState = context.watch<AppSettingsState>();
+
     return Container(
-      
+      color: settingsState.theme.backgroundColor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
